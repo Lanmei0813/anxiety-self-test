@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>焦虑自我测试｜心测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#171717;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif}.wrap{max-width:680px;margin:auto;padding:24px 20px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}.brand{font-size:18px;font-weight:650}.back{border:0;background:none;color:#777;font-size:14px;cursor:pointer}.screen{display:none}.screen.active{display:block}.eyebrow{font-size:13px;color:#888;margin-bottom:14px}h1{font-size:38px;line-height:1.2;letter-spacing:-.04em;margin:0 0 14px}h2{font-size:28px;line-height:1.35;margin:0 0 12px}.sub{font-size:16px;line-height:1.7;color:#666;margin:0 0 30px}.box{border:1px solid #e9e9e9;border-radius:18px;padding:20px;margin-bottom:18px}.box p{font-size:13px;line-height:1.8;color:#777;margin:8px 0 0}.btn{width:100%;border:0;border-radius:14px;background:#171717;color:#fff;padding:17px;font-size:16px;cursor:pointer}.progress{height:4px;background:#eee;border-radius:99px;margin:12px 0 38px;overflow:hidden}.bar{height:100%;width:0;background:#171717;transition:.2s}.qnum{font-size:13px;color:#888;margin-bottom:14px}.question{font-size:25px;line-height:1.45;font-weight:650;margin-bottom:24px}.options{display:grid;gap:10px}.option{border:1px solid #e6e6e6;background:#fff;border-radius:14px;padding:16px;text-align:left;font-size:15px;cursor:pointer}.option:active{transform:scale(.99)}.result-score{font-size:52px;font-weight:700;letter-spacing:-.05em;margin:12px 0}.result-label{font-size:17px;font-weight:600;margin-bottom:10px}.small{font-size:13px;line-height:1.8;color:#777}.notice{margin-top:28px;padding:16px;border-radius:14px;background:#f7f7f7;color:#777;font-size:12px;line-height:1.7}.footer{text-align:center;color:#aaa;font-size:12px;margin-top:42px}.domain{font-size:12px;color:#999;margin-bottom:10px}.restart{margin-top:18px}
+</style></head><body><main class="wrap">
+<div class="top"><div class="brand">心测</div><button class="back" onclick="location.reload()">重新开始</button></div>
+<section id="intro" class="screen active"><div class="eyebrow">焦虑相关 · 自我了解</div><h1>花几分钟，<br>了解最近的自己。</h1><p class="sub">通过 30 个简单问题，回顾你最近一段时间的担忧、紧张、身体反应、睡眠、注意力和回避等情况。</p><div class="box"><b>开始前</b><p>共 30 题，建议根据你<strong>最近两周</strong>的大致情况作答。没有“正确答案”，按真实感受选择即可。</p></div><button class="btn" onclick="start()">开始测评</button><div class="notice">本工具是一个非临床、非诊断性的自我了解工具，并非经过临床验证的心理量表。结果不能用于诊断或排除焦虑症。</div></section>
+<section id="quiz" class="screen"><div class="qnum" id="qnum"></div><div class="progress"><div class="bar" id="bar"></div></div><div class="domain" id="domain"></div><div class="question" id="question"></div><div class="options" id="options"></div></section>
+<section id="result" class="screen"><div class="eyebrow">你的自评结果</div><h2>结果出来了</h2><div class="result-score" id="score"></div><div class="result-label" id="label"></div><p class="small" id="desc"></p><div class="box"><b>请这样理解结果</b><p>这个分数只是根据本页面 30 个问题的回答做出的<strong>粗略自我了解</strong>，不是医学诊断，也不能与 GAD-7 等经过验证的临床量表直接比较。如果焦虑持续存在、越来越强，或明显影响学习、工作、睡眠、人际关系和日常生活，可以考虑向心理/精神卫生专业人员咨询。</p></div><div class="notice">如果你出现强烈的绝望感、自伤或伤害他人的想法，请尽快联系当地急救服务或专业医疗机构。</div><button class="btn restart" onclick="start()">再测一次</button></section>
+<div class="footer">心测 · 仅供自我了解</div></main>
+<script>
+const questions=[
+['担忧与思虑','我会因为一些还没有发生的事情提前担心很久。'],
+['担忧与思虑','脑子里会反复想着同一个令人不安的问题，很难停下来。'],
+['担忧与思虑','即使事情已经解决，我仍会继续担心“会不会出问题”。'],
+['担忧与思虑','我会因为日常小事也产生明显的不安。'],
+['担忧与思虑','我很难把注意力从担心的事情上移开。'],
+['紧张与情绪','我会感到紧张、坐立不安或心里绷得很紧。'],
+['紧张与情绪','遇到压力时，我比平时更容易烦躁或急躁。'],
+['紧张与情绪','我会觉得自己很难真正放松下来。'],
+['紧张与情绪','面对不确定的情况时，我会明显不舒服。'],
+['紧张与情绪','我会担心自己失控、出丑或无法应对眼前的情况。'],
+['身体反应','紧张时，我会出现心跳加快、胸闷或呼吸不舒服等感觉。'],
+['身体反应','紧张时，我会出汗、发抖、手心潮湿或身体发热。'],
+['身体反应','紧张时，我会感到胃部不适、恶心或肚子不舒服。'],
+['身体反应','我会因为紧张而感到头晕、头痛或身体发紧。'],
+['身体反应','我会留意身体上的小变化，并担心它意味着严重的问题。'],
+['睡眠与精力','我会因为担心或想事情而难以入睡。'],
+['睡眠与精力','夜里醒来后，我容易因为担忧而再次难以入睡。'],
+['睡眠与精力','焦虑或紧张让我白天感到疲惫、没精神。'],
+['睡眠与精力','休息时，我也很难让大脑真正停下来。'],
+['睡眠与精力','压力大时，我的睡眠、食欲或精力会明显受到影响。'],
+['注意力与效率','我会因为担心而难以集中注意力。'],
+['注意力与效率','做事情时，我容易反复检查，担心自己做错。'],
+['注意力与效率','面对需要做决定的事情，我会因为害怕选错而犹豫很久。'],
+['注意力与效率','我会因为紧张而拖延本来想完成的事情。'],
+['注意力与效率','焦虑或担心会明显影响我的学习、工作或做家务的效率。'],
+['回避与生活影响','因为担心结果不好，我会回避一些原本想做的事情。'],
+['回避与生活影响','遇到让我紧张的场合，我会想找理由离开或不参加。'],
+['回避与生活影响','我会因为害怕被评价、拒绝或出错而减少与别人交流。'],
+['回避与生活影响','我会需要反复向别人确认“这样做是不是没问题”。'],
+['回避与生活影响','最近的担心或紧张已经让我觉得生活没有以前那么轻松。']
+];
+const options=['完全没有','有几天','超过一半的天数','几乎每天'];let i=0,total=0;
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function start(){i=0;total=0;show('quiz');render()}
+function render(){document.getElementById('qnum').textContent=`第 ${i+1} / ${questions.length} 题`;document.getElementById('bar').style.width=`${((i+1)/questions.length)*100}%`;document.getElementById('domain').textContent=questions[i][0];document.getElementById('question').textContent=questions[i][1];const box=document.getElementById('options');box.innerHTML='';options.forEach((x,n)=>{const b=document.createElement('button');b.className='option';b.textContent=x;b.onclick=()=>answer(n);box.appendChild(b)})}
+function answer(n){total+=n;if(i<questions.length-1){i++;render()}else{result()}}
+function result(){document.getElementById('score').textContent=total+' / 90';let label,desc;if(total<=22){label='目前焦虑相关表现较少';desc='从这次自我了解来看，你近期报告的焦虑相关表现总体较少。';}else if(total<=44){label='存在一些焦虑相关表现';desc='你近期可能有一定程度的紧张、担忧或不安，可以留意它们是否持续以及是否影响日常生活。';}else if(total<=66){label='焦虑相关表现较明显';desc='你近期报告的焦虑相关表现比较明显。如果这些状态持续或已经影响生活，可以考虑寻求专业支持。';}else{label='焦虑相关表现较多';desc='你近期报告的焦虑相关表现较多，建议关注这些状态对生活的影响，并考虑进行专业评估。';}document.getElementById('label').textContent=label;document.getElementById('desc').textContent=desc;show('result')}
+</script></body></html>
