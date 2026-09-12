@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>焦虑与抑郁状态自测</title>
+<style>
+body{font-family:Arial,"Microsoft YaHei",sans-serif;max-width:700px;margin:auto;padding:20px;line-height:1.7}
+h1{text-align:center}
+.question{margin:18px 0;padding:15px;border-radius:10px;background:#f7f7f7}
+button{width:100%;padding:14px;font-size:18px;border:0;border-radius:10px}
+.result{margin-top:20px;padding:15px;background:#eef6ff;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>焦虑 & 抑郁状态自测</h1>
+<p>请根据最近两周情况选择，每题：从没有0分，偶尔有1分，经常有2分，几乎每天3分。</p>
+
+<div id="app"></div>
+<button onclick="submitTest()">查看结果</button>
+<div id="result"></div>
+
+<script>
+const questions = [
+"最近经常莫名其妙感到紧张、坐立不安。",
+"明明没有发生严重事情，却总觉得不踏实。",
+"经常忍不住担心未来发生的事情。",
+"一想到未来容易想到最坏结果。",
+"很难控制反复担心的想法。",
+"别人安慰后仍然无法放心。",
+"经常反复检查确认，害怕遗漏。",
+"做错小事后会反复想很久。",
+"面对陌生环境或表现机会会明显紧张。",
+"担心自己被别人评价不好。",
+"等待结果时特别焦虑。",
+"遇到突发情况容易慌乱。",
+"身体经常处于紧绷状态。",
+"紧张时容易心慌心跳快。",
+"紧张时容易手抖出汗。",
+"焦虑时感觉胸闷或呼吸不舒服。",
+"容易出现紧张相关身体不适。",
+"晚上躺下后脑子停不下来。",
+"身体累但大脑仍不停想事情。",
+"最近容易被小事情影响而紧张。",
+"面对不确定事情很难受。",
+"经常提前设想各种问题。",
+"有时突然强烈不安。",
+"因为害怕会回避一些事情。",
+"焦虑已经影响生活。",
+"最近经常心情低落。",
+"以前喜欢的事情兴趣下降。",
+"很难真正开心起来。",
+"经常什么都不想做。",
+"普通事情也觉得很累。",
+"精力明显下降。",
+"容易感觉疲惫。",
+"缺少动力。",
+"觉得改变不了现在状态。",
+"觉得自己没有价值。",
+"容易责怪自己。",
+"觉得自己不如别人。",
+"对未来比较悲观。",
+"觉得生活没有意思。",
+"容易因为小事难过。",
+"经常消极发呆。",
+"注意力下降。",
+"做决定困难。",
+"睡眠明显变化。",
+"食欲明显变化。",
+"减少社交活动。",
+"觉得和别人有距离。",
+"觉得自己被困住。",
+"想到死亡或消失。",
+"状态影响学习工作生活。"
+];
+
+const app=document.getElementById("app");
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<b>${i+1}. ${q}</b><br>
+<label><input type="radio" name="q${i}" value="0"> 从没有</label>
+<label><input type="radio" name="q${i}" value="1"> 偶尔有</label>
+<label><input type="radio" name="q${i}" value="2"> 经常有</label>
+<label><input type="radio" name="q${i}" value="3"> 几乎每天</label>`;
+app.appendChild(div);
+});
+
+function submitTest(){
+let a=0,d=0;
+for(let i=0;i<50;i++){
+let v=document.querySelector(`input[name=q${i}]:checked`);
+if(!v){alert("请完成所有题目");return;}
+if(i<25)a+=Number(v.value);else d+=Number(v.value);
+}
+let text=a>d?"焦虑相关困扰更突出":d>a?"低落/抑郁相关困扰更突出":"两方面表现接近";
+document.getElementById("result").innerHTML=
+`<div class="result">
+焦虑倾向分：${a}/75<br>
+抑郁倾向分：${d}/75<br><br>
+结果：${text}<br><br>
+提示：本测试不能替代专业诊断，如状态持续影响生活，建议寻求专业评估。
+</div>`;
+}
+</script>
+</body>
+</html>
